@@ -19,28 +19,18 @@ class _IntroScreenState extends State<IntroScreen>
   // ======= DANH SÁCH THÀNH VIÊN NHÓM =======
   final List<Map<String, String>> _members = [
     {
-      'name': 'Nguyễn Văn An',
-      'mssv': 'SV001',
+      'name': 'Nguyễn Đoàn Trường Vĩ',
+      'mssv': '23110173',
       'role': 'Nhóm trưởng',
-      'icon': '👑',
+      'birth': '2005',
+      'avatar': 'assets/images/avatar_vi.png',
     },
     {
-      'name': 'Trần Thị Bình',
-      'mssv': 'SV002',
+      'name': 'Đào Nguyễn Nhật Anh',
+      'mssv': '23110073',
       'role': 'Thành viên',
-      'icon': '💻',
-    },
-    {
-      'name': 'Lê Minh Cường',
-      'mssv': 'SV003',
-      'role': 'Thành viên',
-      'icon': '🎯',
-    },
-    {
-      'name': 'Phạm Thanh Duy',
-      'mssv': 'SV004',
-      'role': 'Thành viên',
-      'icon': '🚀',
+      'birth': '2005',
+      'avatar': 'assets/images/avatar_anh.jpg',
     },
   ];
 
@@ -105,26 +95,26 @@ class _IntroScreenState extends State<IntroScreen>
             opacity: _fadeIn,
             child: Column(
               children: [
-                const SizedBox(height: 40),
+                const SizedBox(height: 36),
 
                 // --- Header ---
-                const Icon(Icons.groups_rounded, size: 64, color: Colors.white),
-                const SizedBox(height: 12),
+                const Icon(Icons.groups_rounded, size: 60, color: Colors.white),
+                const SizedBox(height: 10),
                 const Text(
                   'GIỚI THIỆU NHÓM',
                   style: TextStyle(
                     color: Colors.white,
-                    fontSize: 26,
+                    fontSize: 24,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 2,
                   ),
                 ),
                 const Text(
                   'BTF01 – Lập Trình Di Động Nâng Cao',
-                  style: TextStyle(color: Colors.white70, fontSize: 13),
+                  style: TextStyle(color: Colors.white70, fontSize: 12),
                 ),
 
-                const SizedBox(height: 32),
+                const SizedBox(height: 28),
 
                 // --- Member Cards ---
                 Expanded(
@@ -134,11 +124,12 @@ class _IntroScreenState extends State<IntroScreen>
                     itemBuilder: (context, index) {
                       final m = _members[index];
                       return _MemberCard(
-                        icon: m['icon']!,
                         name: m['name']!,
                         mssv: m['mssv']!,
                         role: m['role']!,
-                        delay: index * 150,
+                        birth: m['birth']!,
+                        avatarPath: m['avatar']!,
+                        delay: index * 200,
                       );
                     },
                   ),
@@ -211,17 +202,19 @@ class _IntroScreenState extends State<IntroScreen>
 
 // ─── Member Card Widget ───────────────────────────────────────────────────────
 class _MemberCard extends StatefulWidget {
-  final String icon;
   final String name;
   final String mssv;
   final String role;
+  final String birth;
+  final String avatarPath;
   final int delay;
 
   const _MemberCard({
-    required this.icon,
     required this.name,
     required this.mssv,
     required this.role,
+    required this.birth,
+    required this.avatarPath,
     required this.delay,
   });
 
@@ -262,52 +255,76 @@ class _MemberCardState extends State<_MemberCard>
     return SlideTransition(
       position: _slide,
       child: Container(
-        margin: const EdgeInsets.only(bottom: 12),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        margin: const EdgeInsets.only(bottom: 20),
+        padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
           color: Colors.white.withAlpha(38),
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: Colors.white24, width: 1),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: Colors.white30, width: 1),
         ),
-        child: Row(
+        child: Column(
           children: [
+            // Avatar
             Container(
-              width: 50,
-              height: 50,
+              width: 90,
+              height: 90,
               decoration: BoxDecoration(
-                color: Colors.white.withAlpha(51),
                 shape: BoxShape.circle,
-              ),
-              child: Center(
-                child: Text(widget.icon, style: const TextStyle(fontSize: 24)),
-              ),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    widget.name,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 16,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    'MSSV: ${widget.mssv}',
-                    style: const TextStyle(
-                      color: Colors.white70,
-                      fontSize: 12,
-                    ),
+                border: Border.all(color: Colors.white, width: 3),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withAlpha(60),
+                    blurRadius: 12,
+                    offset: const Offset(0, 4),
                   ),
                 ],
               ),
+              child: ClipOval(
+                child: Image.asset(
+                  widget.avatarPath,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, __, ___) => Container(
+                    color: Colors.white24,
+                    child: const Icon(
+                      Icons.person,
+                      size: 48,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ),
             ),
+
+            const SizedBox(height: 14),
+
+            // Name
+            Text(
+              widget.name,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+                fontSize: 17,
+              ),
+            ),
+
+            const SizedBox(height: 10),
+
+            // Info chips
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                _InfoChip(label: 'MSSV', value: widget.mssv),
+                const SizedBox(width: 8),
+                _InfoChip(label: 'SN', value: widget.birth),
+              ],
+            ),
+
+            const SizedBox(height: 10),
+
+            // Role badge
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
               decoration: BoxDecoration(
                 color: Colors.white.withAlpha(51),
                 borderRadius: BorderRadius.circular(20),
@@ -316,9 +333,51 @@ class _MemberCardState extends State<_MemberCard>
                 widget.role,
                 style: const TextStyle(
                   color: Colors.white,
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: FontWeight.w600,
+                  letterSpacing: 0.5,
                 ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _InfoChip extends StatelessWidget {
+  final String label;
+  final String value;
+
+  const _InfoChip({required this.label, required this.value});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+      decoration: BoxDecoration(
+        color: Colors.white.withAlpha(30),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.white38, width: 1),
+      ),
+      child: RichText(
+        text: TextSpan(
+          children: [
+            TextSpan(
+              text: '$label: ',
+              style: const TextStyle(
+                color: Colors.white60,
+                fontSize: 11,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+            TextSpan(
+              text: value,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 12,
+                fontWeight: FontWeight.bold,
               ),
             ),
           ],
