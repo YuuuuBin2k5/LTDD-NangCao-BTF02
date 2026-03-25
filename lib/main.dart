@@ -1,8 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'screens/intro_screen.dart';
+import 'providers/auth_provider.dart';
 
 void main() {
-  runApp(const ManagerApp());
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => AuthProvider()),
+      ],
+      child: const ManagerApp(),
+    ),
+  );
 }
 
 class ManagerApp extends StatelessWidget {
